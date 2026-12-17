@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Website proyek kokurikuler bertema ramah lingkungan.">
+  <title>Ramah Lingkungan | Proyek Kokurikuler</title>
+  <style>
+    :root{--green:#176b45;--green2:#2f9b65;--mint:#eaf7ef;--ink:#173329;--muted:#5c7065;--cream:#fbfdf9}
+    *{box-sizing:border-box;scroll-behavior:smooth}
+    body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--cream);color:var(--ink);line-height:1.65}
+    header{position:sticky;top:0;z-index:5;background:rgba(251,253,249,.94);backdrop-filter:blur(10px);border-bottom:1px solid #e3eee5}
+    nav{max-width:1100px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{font-weight:800;color:var(--green);font-size:1.15rem;text-decoration:none}
+    nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+    nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.94rem}
+    nav a:hover{color:var(--green2)}
+    .hero{background:radial-gradient(circle at 80% 20%,#bfe8c9 0,transparent 32%),linear-gradient(135deg,#eaf7ef,#f7fcf6);padding:86px 22px 76px}
+    .hero-inner{max-width:1100px;margin:auto;display:grid;grid-template-columns:1.2fr .8fr;gap:44px;align-items:center}
+    .eyebrow{display:inline-block;background:#d6efdd;color:var(--green);font-weight:800;padding:7px 13px;border-radius:99px;font-size:.82rem;letter-spacing:.04em}
+    h1{font-size:clamp(2.5rem,6vw,4.7rem);line-height:1.05;letter-spacing:-.045em;margin:20px 0;color:#12472f}
+    .hero p{font-size:1.12rem;color:#496557;max-width:620px}
+    .cta{display:inline-block;margin-top:15px;background:var(--green);color:white;text-decoration:none;padding:13px 21px;border-radius:12px;font-weight:700}
+    .cta:hover{background:#105437}
+    .hero-art{min-height:280px;border-radius:32px;background:linear-gradient(145deg,#1f8757,#9bd7a7);display:grid;place-items:center;box-shadow:0 22px 55px #1d74412a;position:relative;overflow:hidden}
+    .hero-art:before,.hero-art:after{content:"";position:absolute;border:2px solid #ffffff55;border-radius:50%;width:260px;height:260px}
+    .hero-art:after{width:360px;height:360px}
+    .leaf{font-size:8rem;filter:drop-shadow(0 10px 8px #145b3533);z-index:1}
+    section{max-width:1100px;margin:auto;padding:72px 22px}
+    .section-head{text-align:center;max-width:700px;margin:0 auto 34px}
+    h2{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.15;color:#145237;margin:0 0 12px}
+    .section-head p,.muted{color:var(--muted)}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:white;border:1px solid #e5eee7;border-radius:18px;padding:24px;box-shadow:0 8px 24px #1d57300a}
+    .card .emoji{font-size:2rem}
+    .card h3{margin:12px 0 6px;color:#1b6845}
+    .about{background:var(--mint);max-width:none}
+    .about-inner{max-width:1100px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center}
+    .about-panel{background:white;padding:28px;border-radius:22px}
+    .checklist{padding-left:20px;margin-bottom:0}
+    .checklist li{padding:5px 0}
+    .video-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+    .video-card{background:white;border:1px solid #e3ece5;border-radius:18px;overflow:hidden;box-shadow:0 10px 26px #1733290a}
+    video{display:block;width:100%;aspect-ratio:16/9;background:#14251c}
+    .video-caption{padding:15px 18px}
+    .video-caption h3{margin:0 0 4px;font-size:1rem;color:#1b6845}
+    .team{background:#f1f8f2}
+    .members{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .member{background:white;border:1px solid #e0ece2;border-radius:15px;padding:18px;text-align:center;font-weight:700;color:#236746}
+    .number{width:38px;height:38px;margin:0 auto 9px;border-radius:50%;background:#e2f4e6;color:var(--green);display:grid;place-items:center}
+    .closing{text-align:center;background:linear-gradient(135deg,#176b45,#2e9863);color:white;border-radius:26px;padding:42px 24px}
+    .closing h2{color:white}.closing p{color:#e2f5e8;max-width:650px;margin:0 auto}
+    footer{text-align:center;padding:28px 18px;color:#688073;font-size:.9rem}
+
+    .music-card{max-width:760px;margin:0 auto;background:white;border:1px solid #e3ece5;border-radius:20px;padding:18px;box-shadow:0 10px 26px #1733290a}
+    .music-frame{width:100%;aspect-ratio:16/9;border:0;border-radius:13px;background:#14251c;display:block}
+    .music-note{color:var(--muted);font-size:.92rem;margin:12px 2px 0}
+    @media(max-width:760px){nav{align-items:flex-start;flex-direction:column}nav ul{gap:14px;flex-wrap:wrap}.hero-inner,.about-inner{grid-template-columns:1fr}.hero{padding-top:58px}.hero-art{min-height:220px}.cards{grid-template-columns:1fr}.video-grid{grid-template-columns:1fr}.members{grid-template-columns:repeat(2,1fr)}section{padding:55px 18px}}
+  </style>
+</head>
+<body>
+<header>
+  <nav>
+    <a class="brand" href="#beranda">🌿 Bumi Lestari</a>
+    <ul>
+      <li><a href="#tentang">Tentang</a></li>
+      <li><a href="#aksi">Aksi Hijau</a></li>
+      <li><a href="#musik">Musik</a></li>
+      <li><a href="#dokumentasi">Video</a></li>
+      <li><a href="#anggota">Anggota</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <div class="hero" id="beranda">
+    <div class="hero-inner">
+      <div>
+        <span class="eyebrow">PROYEK KOKURIKULER</span>
+        <h1>Mulai dari Kita,<br>Jaga Bumi Kita.</h1>
+        <p>Ramah lingkungan bukan sekadar slogan. Melalui kebiasaan sederhana, kita dapat menjaga kebersihan, mengurangi sampah, dan merawat alam untuk masa depan.</p>
+        <a class="cta" href="#aksi">Jelajahi Aksi Hijau ↓</a>
+      </div>
+      <div class="hero-art" aria-label="Ilustrasi daun"><div class="leaf">🌱</div></div>
+    </div>
+  </div>
+
+  <section id="tentang">
+    <div class="section-head">
+      <h2>Apa Itu Ramah Lingkungan?</h2>
+      <p>Ramah lingkungan adalah sikap dan tindakan yang mempertimbangkan dampaknya terhadap alam, sumber daya, serta kehidupan makhluk hidup.</p>
+    </div>
+    <div class="cards">
+      <article class="card"><div class="emoji">🌍</div><h3>Menjaga Alam</h3><p class="muted">Merawat lingkungan agar tetap bersih, sehat, dan nyaman bagi semua makhluk hidup.</p></article>
+      <article class="card"><div class="emoji">♻️</div><h3>Mengurangi Sampah</h3><p class="muted">Mengurangi barang sekali pakai, menggunakan kembali barang, dan memilah sampah.</p></article>
+      <article class="card"><div class="emoji">💧</div><h3>Hemat Sumber Daya</h3><p class="muted">Menggunakan air dan listrik seperlunya serta tidak membuang-buang sumber daya.</p></article>
+    </div>
+  </section>
+
+  <div class="about" id="aksi">
+    <div class="about-inner" style="padding:65px 22px">
+      <div>
+        <span class="eyebrow">LANGKAH KECIL, DAMPAK BESAR</span>
+        <h2 style="margin-top:16px">Aksi sederhana yang bisa dilakukan setiap hari</h2>
+        <p class="muted">Perubahan dapat dimulai dari rumah, sekolah, dan lingkungan sekitar. Lakukan secara konsisten dan ajak orang lain ikut berpartisipasi.</p>
+      </div>
+      <div class="about-panel">
+        <h3 style="margin-top:0;color:#1b6845">Kebiasaan baik</h3>
+        <ul class="checklist">
+          <li>Membuang sampah pada tempatnya.</li>
+          <li>Memisahkan sampah organik dan anorganik.</li>
+          <li>Membawa botol minum dan tempat makan sendiri.</li>
+          <li>Menanam serta merawat tanaman.</li>
+          <li>Mematikan lampu dan keran saat tidak digunakan.</li>
+          <li>Menggunakan kembali barang yang masih layak.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+
+  <section id="musik">
+    <div class="section-head">
+      <h2>Musik Pengiring</h2>
+      <p>Dengarkan musik santai saat menjelajahi proyek Ramah Lingkungan ini.</p>
+    </div>
+    <div class="music-card">
+      <iframe class="music-frame"
+        src="https://www.youtube-nocookie.com/embed/Llour2YvsiI?rel=0"
+        title="Musik pengiring dari YouTube"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen></iframe>
+      <p class="music-note">Tekan tombol putar pada video untuk memulai musik. Pemutaran otomatis dengan suara dapat dibatasi oleh browser, jadi musik tidak langsung menyala sendiri.</p>
+    </div>
+  </section>
+
+  <section id="dokumentasi">
+    <div class="section-head">
+      <h2>Dokumentasi Kegiatan</h2>
+      <p>Video kegiatan proyek kokurikuler ramah lingkungan.</p>
+    </div>
+    <div class="video-grid" id="videoGrid">
+      <div class="video-card"><video controls preload="metadata"><source src="videos/WhatsApp%20Video%202026-12-17%20at%2009.31.34.mp4" type="video/mp4">Browser tidak mendukung video.</video><div class="video-caption"><h3>Dokumentasi 1</h3><span class="muted">Kegiatan ramah lingkungan</span></div></div>
+      <div class="video-card"><video controls preload="metadata"><source src="videos/WhatsApp%20Video%202026-12-17%20at%2009.31.39.mp4" type="video/mp4">Browser tidak mendukung video.</video><div class="video-caption"><h3>Dokumentasi 2</h3><span class="muted">Kegiatan ramah lingkungan</span></div></div>
+      <div class="video-card"><video controls preload="metadata"><source src="videos/WhatsApp%20Video%202026-12-17%20at%2009.32.16.mp4" type="video/mp4">Browser tidak mendukung video.</video><div class="video-caption"><h3>Dokumentasi 3</h3><span class="muted">Kegiatan ramah lingkungan</span></div></div>
+      <div class="video-card"><video controls preload="metadata"><source src="videos/WhatsApp%20Video%202026-12-17%20at%2009.32.17.mp4" type="video/mp4">Browser tidak mendukung video.</video><div class="video-caption"><h3>Dokumentasi 4</h3><span class="muted">Kegiatan ramah lingkungan</span></div></div>
+      <div class="video-card"><video controls preload="metadata"><source src="videos/WhatsApp%20Video%202026-12-17%20at%2009.32.17%20(1).mp4" type="video/mp4">Browser tidak mendukung video.</video><div class="video-caption"><h3>Dokumentasi 5</h3><span class="muted">Kegiatan ramah lingkungan</span></div></div>
+    </div>
+  </section>
+
+  <div class="team" id="anggota">
+    <section>
+      <div class="section-head">
+        <h2>Anggota Kelompok</h2>
+        <p>Proyek kokurikuler bertema Ramah Lingkungan</p>
+      </div>
+      <div class="members">
+        <div class="member"><div class="number">1</div>Febryan</div>
+        <div class="member"><div class="number">2</div>Sri Okta</div>
+        <div class="member"><div class="number">3</div>Nia</div>
+        <div class="member"><div class="number">4</div>Rina</div>
+        <div class="member"><div class="number">5</div>Nisa</div>
+        <div class="member"><div class="number">6</div>Djahra</div>
+        <div class="member"><div class="number">7</div>Anggreani</div>
+      </div>
+    </section>
+  </div>
+
+  <section>
+    <div class="closing">
+      <h2>“Bumi bukan warisan dari nenek moyang, melainkan titipan untuk generasi mendatang.”</h2>
+      <p>Jaga lingkungan mulai hari ini. Satu tindakan kecil dari setiap orang dapat membawa perubahan besar.</p>
+    </div>
+  </section>
+</main>
+<footer>© 2026 Proyek Kokurikuler Ramah Lingkungan · Bersama menjaga bumi 🌱</footer>
+</body>
+</html>
